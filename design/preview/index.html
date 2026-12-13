@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLOSSOM SHOP — 캐릭터 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;height:100%;background:#1a100b;overflow:hidden}
+  #stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0}
+  #stage>*{position:absolute;left:0;top:0}
+  .layer{width:1600px;height:900px;pointer-events:none}
+  #sign{left:758px;top:104px;width:744px;height:138px;display:flex;align-items:center;justify-content:center;
+    font-family:'Pirata One',serif;font-size:104px;letter-spacing:4px;color:#2a160c;
+    text-shadow:0 2px 0 rgba(255,220,180,.35);}
+  #sign span{color:#c2408f;-webkit-text-stroke:2px #2a160c}
+  #glow{background:radial-gradient(ellipse 520px 420px at 1120px 420px,rgba(255,190,230,.22),transparent 70%)}
+
+  /* ---------- 캐릭터 애니메이션 (transform만 사용 → GPU 합성) ---------- */
+  #ch *{transform-box:view-box}
+  .breath{animation:breath 2.6s ease-in-out infinite;transform-origin:430px 1000px}
+  @keyframes breath{50%{transform:translateY(6px) scale(1.005,.995)}}
+  .hairbob{animation:hairbob 2.6s ease-in-out infinite;transform-origin:430px 500px}
+  @keyframes hairbob{0%,100%{transform:rotate(0)}30%{transform:rotate(-1.2deg) translateY(2px)}70%{transform:rotate(1deg) translateY(4px)}}
+  .eyes{animation:blink 4.2s infinite;transform-origin:430px 410px}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+  .armL{transform-origin:300px 680px;animation:armL 3.2s ease-in-out infinite}
+  .foreL{transform-origin:178px 800px;animation:foreL 3.2s ease-in-out infinite}
+  .armR{transform-origin:585px 670px;animation:armR 3.2s ease-in-out infinite}
+  .foreR{transform-origin:700px 800px;animation:foreR 3.2s ease-in-out infinite}
+  @keyframes armL{50%{transform:rotate(4deg)}}
+  @keyframes foreL{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg)}}
+  @keyframes armR{50%{transform:rotate(-3deg)}}
+  @keyframes foreR{0%,100%{transform:rotate(0)}25%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}}
+  .scarf{animation:scarf 2.6s ease-in-out infinite;transform-origin:430px 540px}
+  @keyframes scarf{50%{transform:skewX(-2deg) translateY(2px)}}
+  .liquid{animation:slosh 3.2s ease-in-out infinite;transform-origin:770px 520px}
+  @keyframes slosh{25%{transform:rotate(-6deg)}60%{transform:rotate(5deg)}}
+  .mouth-open{display:none}
+  #ch.talk .mouth-open{display:inline}
+  #ch.talk .mouth-smile{display:none}
+  @media (prefers-reduced-motion:reduce){#ch *{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <img class="layer" src="assets/bg.jpg" alt="">
+  <div id="sign"><span>BLOSSOM</span>&nbsp;SHOP</div>
+  <div class="layer" id="glow"></div>
+
+  <!-- 캐릭터: 원본 샘플(800x800) 좌표계 그대로, 스테이지에 0.62배로 배치 -->
+  <svg class="layer" id="chwrap" viewBox="0 0 1600 900">
+   <g transform="translate(862 150) scale(.6)">
+    <g id="ch" stroke="#111" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">
+     <g class="breath">
+      <!-- 등 뒤 흰 가시 (투타임 요소) -->
+      <path d="M560 700 L700 640 L640 720 Z M575 780 L740 750 L610 830 Z M300 720 L170 660 L250 750 Z" fill="#fff"/>
+      <!-- 몸통 -->
+      <path d="M322 640 C360 662 400 690 428 690 C470 682 520 652 566 632 C590 700 602 800 612 1000 L290 1000 C296 800 306 700 322 640 Z" fill="#fdb0ef"/>
+      <path d="M330 720 C360 740 400 760 430 760 C470 760 520 740 560 716" fill="none" stroke="#f08ad8" stroke-width="8"/>
+      <!-- 목 뒤 머리 -->
+      <g class="hairbob">
+       <path d="M276 500 L222 556 L262 560 L230 610 L304 590 Z" fill="#dd62c4"/>
+       <path d="M570 520 L654 548 L606 568 L664 594 L572 602 Z" fill="#dd62c4"/>
+      </g>
+      <!-- 스카프 -->
+      <g class="scarf">
+       <path d="M292 545 C340 530 400 522 440 528 C500 535 540 538 576 560 C556 574 550 592 562 618 C522 650 472 672 428 688 C380 660 330 640 304 612 C314 594 316 574 292 545 Z" fill="#f2a6dc"/>
+       <path d="M318 556 C360 544 420 540 470 548" fill="none" stroke="#fbd0ee" stroke-width="12"/>
+       <path d="M446 596 L486 586 M386 618 L404 626" stroke-width="12"/>
+      </g>
+      <!-- 얼굴 -->
+      <path d="M232 400 C238 472 300 526 430 532 C542 530 604 482 614 420 C618 300 228 300 232 400 Z" fill="#ececec"/>
+      <path d="M560 470 C590 440 606 420 612 400 C612 440 596 480 560 500 Z" fill="#dcdcdc" stroke="none"/>
+      <g class="eyes">
+       <ellipse cx="347" cy="402" rx="30" ry="42" fill="#fff"/>
+       <ellipse cx="496" cy="414" rx="24" ry="32" fill="#fff"/>
+      </g>
+      <!-- 입: 웃음 / 말할 때 벌린 입 -->
+      <path class="mouth-smile" d="M410 466 Q436 494 462 466" fill="none" stroke-width="11"/>
+      <g class="mouth-open">
+       <path d="M412 468 Q436 460 460 468 L456 500 Q436 510 416 500 Z" fill="#111" stroke-width="6"/>
+       <circle cx="428" cy="476" r="5" fill="#fff" stroke="none"/>
+      </g>
+      <!-- 앞머리 -->
+      <g class="hairbob">
+       <path d="M330 98 C380 106 420 112 452 106 C482 100 506 94 522 95 C560 120 592 150 620 176 L736 222 L652 244 C670 262 692 292 728 334 L650 334 C682 366 712 396 746 424 L598 428 C570 418 540 402 520 388 C500 340 470 290 448 248 L408 224 C380 300 320 380 262 442 C240 430 222 418 206 400 L150 358 L190 330 L100 316 L210 250 C240 180 280 130 330 98 Z" fill="#dd62c4"/>
+       <path d="M340 120 C400 128 460 122 520 112 C540 130 560 150 580 170 C500 160 420 170 330 190 C300 200 270 220 250 240 C270 190 300 150 340 120 Z" fill="#e98bd5" stroke="none"/>
+       <path d="M220 262 C260 230 310 210 350 206" fill="none" stroke="#f3b6e6" stroke-width="16"/>
+       <ellipse cx="392" cy="212" rx="12" ry="7" fill="#f7c4ec" stroke="none"/>
+       <ellipse cx="438" cy="212" rx="10" ry="7" fill="#f7c4ec" stroke="none"/>
+       <path d="M612 300 C640 318 660 330 690 340" fill="none" stroke="#f3b6e6" stroke-width="12"/>
+       <path d="M330 300 C318 330 306 360 296 392" fill="none" stroke-width="11"/>
+       <path d="M452 250 C470 300 490 340 506 372" fill="none" stroke-width="11"/>
+      </g>
+
+      <!-- 왼팔 (병) -->
+      <g class="armL">
+       <path d="M300 680 L178 800" stroke="#111" stroke-width="92"/>
+       <g class="foreL">
+        <path d="M178 800 L120 590" stroke="#111" stroke-width="88"/>
+        <!-- 꽃잎 술병 -->
+        <g transform="translate(6 70) rotate(-14 110 470)">
+         <rect x="82" y="360" width="56" height="150" rx="18" fill="#ff8fcf"/>
+         <rect x="96" y="318" width="28" height="46" rx="6" fill="#ff8fcf"/>
+         <rect x="94" y="296" width="32" height="26" rx="6" fill="#c9915a"/>
+         <rect x="88" y="410" width="44" height="52" rx="6" fill="#fff4fb" stroke-width="7"/>
+         <path d="M110 424 C100 412 96 432 110 446 C124 432 120 412 110 424 Z" fill="#dd62c4" stroke-width="4"/>
+         <path d="M96 378 L96 496" stroke="#ffd6ef" stroke-width="9"/>
+        </g>
+        <path d="M120 590 L178 800" stroke="#e6e6e6" stroke-width="62"/>
+        <ellipse cx="116" cy="560" rx="44" ry="38" fill="#e6e6e6"/>
+        <path d="M92 548 C104 540 124 540 136 548" fill="none" stroke-width="7"/>
+       </g>
+       <path d="M300 680 L178 800" stroke="#e6e6e6" stroke-width="66"/>
+      </g>
+
+      <!-- 오른팔 (잔) -->
+      <g class="armR">
+       <path d="M585 670 L700 800" stroke="#111" stroke-width="92"/>
+       <g class="foreR">
+        <path d="M700 800 L760 590" stroke="#111" stroke-width="88"/>
+        <!-- 꽃잎 칵테일 잔 -->
+        <path d="M712 440 L828 440 L806 560 L734 560 Z" fill="#fff8fd" fill-opacity=".9"/>
+        <g class="liquid"><path d="M722 486 L818 486 L806 556 L734 556 Z" fill="#ff8fcf" stroke="none"/></g>
+        <path d="M712 440 L828 440 L806 560 L734 560 Z" fill="none"/>
+        <path d="M730 456 L740 540" stroke="#fff" stroke-width="8"/>
+        <path d="M800 452 C808 430 826 426 836 438 C826 446 818 452 800 452 Z" fill="#f7c4ec" stroke-width="6"/>
+        <path d="M760 590 L700 800" stroke="#e6e6e6" stroke-width="62"/>
+        <ellipse cx="766" cy="566" rx="46" ry="38" fill="#e6e6e6"/>
+        <path d="M742 556 C756 548 776 548 790 556" fill="none" stroke-width="7"/>
+       </g>
+       <path d="M585 670 L700 800" stroke="#e6e6e6" stroke-width="66"/>
+      </g>
+     </g>
+    </g>
+   </g>
+  </svg>
+
+  <img class="layer" src="assets/fg.png" alt="">
+</div>
+<script>
+// 화면 맞춤 (contain)
+const st = document.getElementById('stage');
+function fit() {
+  const s = Math.min(innerWidth / 1600, innerHeight / 900);
+  st.style.transform = `translate(-50%,-50%) scale(${s})`;
+  st.style.transformOrigin = '50% 50%';
+}
+addEventListener('resize', fit); fit();
+// 말하기(입 움직임): 인사 → 잠깐 쉬고 반복
+const ch = document.getElementById('ch');
+function talk(ms) {
+  const end = performance.now() + ms;
+  (function step() {
+    if (performance.now() > end) { ch.classList.remove('talk'); return; }
+    ch.classList.toggle('talk');
+    setTimeout(step, 110 + Math.random() * 90);
+  })();
+}
+talk(1800); setInterval(() => talk(1600), 4800);
+</script>
+</body>
+</html>
