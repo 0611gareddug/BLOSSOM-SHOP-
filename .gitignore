@@ -1,2 +1,5 @@
 design/preview/preview.png
 design/preview/preview.mp4
+
+# Local Netlify folder
+.netlify
