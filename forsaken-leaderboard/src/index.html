@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0708">
+<meta name="description" content="친구들과 포세이큰 캐릭터 레벨을 기록하고 순위를 겨루는 리더보드">
+<title>FORSAKEN 레벨 리더보드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="brand">
+    <h1><span class="mark">FORSAKEN</span> 레벨 리더보드</h1>
+    <p class="sub">캐릭터 레벨을 등록하고 친구들과 순위를 겨뤄보세요</p>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" id="btnRefresh" title="새로고침" aria-label="새로고침">⟳</button>
+    <button class="icon-btn mobile-only" id="btnFull" title="전체 화면" aria-label="전체 화면">⛶</button>
+    <button class="primary" id="btnOpenForm">＋ 레벨 등록</button>
+  </div>
+</header>
+
+<section class="stats" id="stats">
+  <div class="stat"><b id="stPlayers">-</b><span>참가자</span></div>
+  <div class="stat"><b id="stRecords">-</b><span>등록 기록</span></div>
+  <div class="stat"><b id="stTop">-</b><span>최고 레벨</span></div>
+  <div class="stat"><b id="stUpdated">-</b><span>최근 갱신</span></div>
+</section>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" class="tab on" data-tab="total">종합 랭킹</button>
+  <button role="tab" class="tab" data-tab="char">캐릭터별 랭킹</button>
+</nav>
+
+<main>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="닉네임 검색" autocomplete="off">
+    <select id="sortTotal" aria-label="종합 정렬 기준">
+      <option value="sum">레벨 합계순</option>
+      <option value="max">최고 레벨순</option>
+      <option value="avg">평균 레벨순</option>
+      <option value="count">보유 캐릭터순</option>
+    </select>
+  </div>
+
+  <div id="charPicker" class="char-picker" hidden>
+    <div class="side-filter">
+      <button class="pill on" data-side="all">전체</button>
+      <button class="pill" data-side="survivor">생존자</button>
+      <button class="pill" data-side="killer">살인마</button>
+      <button class="pill" data-side="custom">기타</button>
+    </div>
+    <div id="charChips" class="chips"></div>
+  </div>
+
+  <section id="podium" class="podium"></section>
+  <ol id="list" class="list"></ol>
+  <p id="empty" class="empty" hidden></p>
+</main>
+
+<footer class="foot">팬이 만든 비공식 기록판입니다 · 같은 닉네임은 처음 정한 PIN으로만 수정할 수 있어요</footer>
+
+<!-- 등록 / 수정 시트 -->
+<div class="sheet-wrap" id="formWrap" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+    <div class="sheet-head">
+      <h2 id="formTitle">레벨 등록 / 수정</h2>
+      <button class="icon-btn" data-close aria-label="닫기">✕</button>
+    </div>
+    <form id="form" autocomplete="off" novalidate>
+      <label>닉네임 <small>2~20자</small>
+        <input id="fName" maxlength="20" required placeholder="예: Forsaken_Pro">
+      </label>
+      <label>PIN <small>숫자 4~6자리 · 처음 등록할 때 정한 PIN이 비밀번호가 돼요</small>
+        <input id="fPin" type="password" inputmode="numeric" pattern="\d*" maxlength="6" required placeholder="••••">
+      </label>
+      <label class="check"><input type="checkbox" id="fRemember"> 이 기기에서 닉네임·PIN 기억하기</label>
+      <label>캐릭터
+        <select id="fChar" required></select>
+      </label>
+      <label id="fCustomWrap" hidden>캐릭터 이름 직접 입력
+        <input id="fCustom" maxlength="24" placeholder="목록에 없는 캐릭터">
+      </label>
+      <label>레벨
+        <div class="level-row">
+          <button type="button" class="step" data-step="-1" aria-label="1 내리기">−</button>
+          <input id="fLevel" type="number" inputmode="numeric" min="1" max="9999" required placeholder="1">
+          <button type="button" class="step" data-step="1" aria-label="1 올리기">＋</button>
+        </div>
+      </label>
+      <p class="msg" id="fMsg" role="status"></p>
+      <div class="form-actions">
+        <button type="button" class="ghost danger" id="btnDelete">이 캐릭터 기록 삭제</button>
+        <button type="submit" class="primary" id="btnSave">저장</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 플레이어 상세 시트 -->
+<div class="sheet-wrap" id="detailWrap" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dName">
+    <div class="sheet-head">
+      <h2 id="dName"></h2>
+      <button class="icon-btn" data-close aria-label="닫기">✕</button>
+    </div>
+    <p class="d-sum" id="dSum"></p>
+    <ul class="d-list" id="dList"></ul>
+    <div class="form-actions">
+      <button class="primary" id="btnEditMine">이 닉네임으로 등록 / 수정</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

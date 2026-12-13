@@ -1,0 +1,8 @@
+{
+  "name": "forsaken-leaderboard",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "@netlify/blobs": "^8.1.0" },
+  "devDependencies": { "javascript-obfuscator": "^4.1.1", "html-minifier-terser": "^7.2.0", "netlify-cli": "^17.38.1" }
+}
